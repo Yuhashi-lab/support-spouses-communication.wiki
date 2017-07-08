@@ -87,3 +87,22 @@ METHOD:GET
 の配列
 
 `curl localhost:3000/v1/wives/search_partner?partner_email=user@example.c -v -H "Authorization: 1:hQwBqTTyJJy471xSGAtk" -H "UserType: wife"`
+
+# パートナー登録
+片方が相手のIDを指定して登録します。  
+headerのUserTypeがhasbandならpartner_idは夫のID、逆なら妻のIDを指定します。
+
+METHOD:GET  
+エンドポイント:/v1/wives/search_partner?partner_email=user@example  
+ヘッダ:  
+* Authorization: ユーザID:アクセストークン
+* UserType: wife  
+
+パラメータ:  
+* クエリストリングのみ
+
+レスポンス:
+* id:内部のID
+* email:メールアドレス  
+の配列
+curl -XPOST localhost:3000/v1/families -v -H "Authorization: 1:abmLFXsHPNtWvbRNYooD" -H "UserType: wife" --data "partner_id=1"

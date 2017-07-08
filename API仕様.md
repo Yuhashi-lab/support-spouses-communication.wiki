@@ -105,3 +105,22 @@ METHOD:POST
 サクセスメッセージ
 
 `curl -XPOST localhost:3000/v1/families -v -H "Authorization: 1:abmLFXsHPNtWvbRNYooD" -H "UserType: wife" --data "partner_id=1"`
+
+# 家族検索
+自分の家族情報を取得します
+
+METHOD:GET  
+エンドポイント:/v1/families/search  
+ヘッダ:  
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:  
+* なし
+
+レスポンス:  
+* 家族ID
+* 夫ID
+* 妻ID
+
+`curl localhost:3000/v1/families/search -v -H "Authorization: 1:abmLFXsHPNtWvbRNYooD" -H "UserType: wife"`

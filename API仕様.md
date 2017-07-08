@@ -124,3 +124,22 @@ METHOD:GET
 * 妻ID
 
 `curl localhost:3000/v1/families/search -v -H "Authorization: 1:abmLFXsHPNtWvbRNYooD" -H "UserType: wife"`
+
+# 子供登録
+家族に子供を追加します
+
+METHOD:POST  
+エンドポイント:/v1/children  
+ヘッダ:  
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:  
+* name
+* birthday(YYYY-MM-DD)
+* family_id
+
+レスポンス:  
+サクセスメッセージ
+
+`curl localhost:3000/v1/children -v -H "Authorization: 1:abmLFXsHPNtWvbRNYooD" -H "UserType: wife" --data "name=太郎&birthday=2000-01-01&family_id=1"`

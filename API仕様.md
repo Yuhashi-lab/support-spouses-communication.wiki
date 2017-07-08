@@ -92,17 +92,16 @@ METHOD:GET
 片方が相手のIDを指定して登録します。  
 headerのUserTypeがhasbandならpartner_idは夫のID、逆なら妻のIDを指定します。
 
-METHOD:GET  
-エンドポイント:/v1/wives/search_partner?partner_email=user@example  
+METHOD:POST  
+エンドポイント:/v1/families  
 ヘッダ:  
 * Authorization: ユーザID:アクセストークン
-* UserType: wife  
+* UserType: wife or hasband  
 
 パラメータ:  
-* クエリストリングのみ
+* partner_id
 
-レスポンス:
-* id:内部のID
-* email:メールアドレス  
-の配列
-curl -XPOST localhost:3000/v1/families -v -H "Authorization: 1:abmLFXsHPNtWvbRNYooD" -H "UserType: wife" --data "partner_id=1"
+レスポンス:  
+サクセスメッセージ
+
+`curl -XPOST localhost:3000/v1/families -v -H "Authorization: 1:abmLFXsHPNtWvbRNYooD" -H "UserType: wife" --data "partner_id=1"`

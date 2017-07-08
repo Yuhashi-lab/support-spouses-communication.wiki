@@ -48,3 +48,42 @@ METHOD:POST
 * access_token:トークン
 
 `curl localhost:3000/v1/login --data 'email=user@example.com&password=mypass&type=wife'`
+
+# ユーザ検索
+夫が妻を検索する場合と妻が夫を検索する場合の２つです。  
+ログインは必須です。  
+LIKEで曖昧検索するようにしているので候補を出しながら検索する形にでもしてください。  
+
+## 夫が妻を検索
+METHOD:GET  
+エンドポイント:/v1/hasbands/search_partner?partner_email=user@example  
+ヘッダ:  
+* Authorization: ユーザID:アクセストークン
+* UserType: hasband  
+
+パラメータ:  
+* クエリストリングのみ
+
+レスポンス:
+* id:内部のID
+* email:メールアドレス  
+の配列
+
+`curl localhost:3000/v1/hasbands/search_partner?partner_email=user@example.c -v -H "Authorization: 1:hQwBqTTyJJy471xSGAtk" -H "UserType: hasband"`
+
+## 妻が夫を検索
+METHOD:GET  
+エンドポイント:/v1/wives/search_partner?partner_email=user@example  
+ヘッダ:  
+* Authorization: ユーザID:アクセストークン
+* UserType: wife  
+
+パラメータ:  
+* クエリストリングのみ
+
+レスポンス:
+* id:内部のID
+* email:メールアドレス  
+の配列
+
+`curl localhost:3000/v1/wives/search_partner?partner_email=user@example.c -v -H "Authorization: 1:hQwBqTTyJJy471xSGAtk" -H "UserType: wife"`

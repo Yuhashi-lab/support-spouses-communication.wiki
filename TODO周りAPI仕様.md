@@ -64,3 +64,46 @@ METHOD:POST
 サクセスメッセージ
 
 `curl -XPOST localhost:3000/v1/families/1/must_todos -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife" --data "deadline=2020-01-01T00:00&statement=ゴミ捨て&personnel=hasband"`
+
+# しないといけないTODO編集
+その家族IDのしないといけないTODOを編集します。 
+
+METHOD:PUT  
+エンドポイント:/v1/families/:id/must_todos/:id  
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+* deadline: 締め切り(YYYY-MM-DDThh:mm:ssの形式)
+* statement: TODO内容
+* personnel: 担当(hasband or wife)
+
+レスポンス:  
+サクセスメッセージ
+
+`curl -XPUT localhost:3000/v1/families/1/must_todos/1 -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife" --data "deadline=2020-01-01T00:00&statement=ゴミ&personnel=wife"`
+
+# しないといけないTODO削除
+その家族IDのしないといけないTODOを編集します。 
+現在は論理削除じゃなくて実際に削除しています。そのあたり必要なら対応します。  
+
+METHOD:DELETE  
+エンドポイント:/v1/families/:id/must_todos/:id  
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+* なし
+
+レスポンス:  
+サクセスメッセージ
+
+`curl -XDELETE localhost:3000/v1/families/1/must_todos/2 -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife"`
+
+# 一緒にしたいTODOのAPI
+すべてしないといけないTODOと同じ仕様です。  
+must_todosをwant_todosに読み替えてください。

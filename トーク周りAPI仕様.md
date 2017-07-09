@@ -18,3 +18,21 @@ METHOD:GET
 * statement:発言内容
 
 `curl localhost:3000/v1/families/1/talks -v -H "Authorition: 1:Xft4jzW1TvfhTYzrV8sc" -H "UserType: hasband"`
+
+# トーク投稿
+トークの投稿です。
+
+METHOD:POST  
+エンドポイント:/v1/families/:id/talks  
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+* statement: 発言内容
+
+レスポンス:
+* サクセスメッセージ
+
+`curl -XPOST localhost:3000/v1/families/1/talks -v -H "Authorization: 1:Xft4jzW1TvfhTYzrV8sc" -H "UserType: hasband" --data "statement=ああああああ"`

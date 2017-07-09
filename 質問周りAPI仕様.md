@@ -17,3 +17,22 @@ METHOD:GET
 * category:before or after(事前質問か事後質問か)
 
 `curl localhost:3000/v1/questions -v -H "Authorization: 1:C4SXQ2HMVhZomgWdKsrE" -H "UserType: wife"`
+
+# 質問回答
+質問に対して回答します。
+
+METHOD:POST  
+エンドポイント:/v1/question_answers  
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+* question_id
+* answer
+
+レスポンス:
+* サクセスメッセージ
+
+`curl localhost:3000/v1/question_answers -v -H "Authorization: 1:C4SXQ2HMVhZomgWdKsrE" -H "UserType: wife" --data "question_id=1&answer=はい"`

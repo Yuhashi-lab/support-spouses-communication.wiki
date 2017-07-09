@@ -2,12 +2,12 @@
 すべての質問の一覧を取得します。  
 質問は仕様が固まりきってないかつ抽象化が難しい部分があるのでAPIに変更が入るかある程度クライアント依存の実装になるかと思います。
 
-METHOD:GET
+METHOD:GET  
 エンドポイント:/v1/questions  
 
 ヘッダ:
-Authorization: ユーザID:アクセストークン
-UserType: wife or hasband  
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
 
 パラメータ:
 なし

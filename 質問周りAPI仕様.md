@@ -1,3 +1,19 @@
 # 質問一覧取得
+すべての質問の一覧を取得します。  
+質問は仕様が固まりきってないかつ抽象化が難しい部分があるのでAPIに変更が入るかある程度クライアント依存の実装になるかと思います。
 
-curl localhost:3000/v1/questions -v -H "Authorization: 1:C4SXQ2HMVhZomgWdKsrE" -H "UserType: wife"
+METHOD:GET
+エンドポイント:/v1/questions  
+
+ヘッダ:
+Authorization: ユーザID:アクセストークン
+UserType: wife or hasband  
+
+パラメータ:
+なし
+
+レスポンス:
+* content:質問内容
+* category:before or after(事前質問か事後質問か)
+
+`curl localhost:3000/v1/questions -v -H "Authorization: 1:C4SXQ2HMVhZomgWdKsrE" -H "UserType: wife"`

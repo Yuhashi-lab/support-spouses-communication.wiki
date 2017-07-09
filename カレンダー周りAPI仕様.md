@@ -59,3 +59,40 @@ METHOD:POST
 サクセスメッセージ
 
 `curl -XPOST localhost:3000/v1/families/1/schedules -v -H "Authorization: 1:u6cYyWcopDWM1UfVFgYx" -H "UserType: hasband" --data "datetime=2017-07-10T10:10:10&statement=予防接種"`
+
+# スケジュール編集
+スケジュールを編集します。 
+
+METHOD:PUT  
+エンドポイント:/v1/families/:id/schedules/:id  
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+* datetime:スケジュールの日時(YYYY-MM-DDThh:mm:ss)
+* statement:スケジュールの内容
+
+レスポンス:
+サクセスメッセージ
+
+`curl -XPUT localhost:3000/v1/families/1/schedules/1 -v -H "Authorization: 1:u6cYyWcopDWM1UfVFgYx" -H "UserType: hasband" --data "datetime=2017-07-10T10:10:10&statement=予防接種"`
+
+# スケジュール削除
+スケジュールを削除します。 
+
+METHOD:PUT  
+エンドポイント:/v1/families/:id/schedules/:id  
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+* なし
+
+レスポンス:
+サクセスメッセージ
+
+`curl -XDELETE localhost:3000/v1/families/1/schedules/1 -v -H "Authorization: 1:u6cYyWcopDWM1UfVFgYx" -H "UserType: hasband"`

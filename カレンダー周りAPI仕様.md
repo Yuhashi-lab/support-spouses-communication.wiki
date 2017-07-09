@@ -20,6 +20,28 @@ METHOD:GET
 
 `curl localhost:3000/v1/families/1/schedules -v -H "Authorization: 1:u6cYyWcopDWM1UfVFgYx" -H "UserType: hasband"`
 
+# スケジュール日時範囲検索
+スケジュールを日時範囲を指定して一覧で取得します。 
+
+METHOD:GET  
+エンドポイント:/v1/families/1/talks/search_from_range?start_time=YYYY-MM-DDThh:mm:ss&end_time=YYYY-MM-DDThh:mm:ss
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+なし
+
+レスポンス:
+* datetime:スケジュールの日時
+* statement:スケジュールの内容
+* user_id:作成したユーザのid
+* user_type:作成したユーザの夫妻判別
+のリスト
+
+`curl "localhost:3000/v1/families/1/schedules/search_from_range?start_time=2010-07-09T17:48:30&end_time=2020-07-09T17:54:34" -v -H "Authorization: 1:u6cYyWcopDWM1UfVFgYx" -H "UserType: hasband"`
+
 # スケジュール個別取得
 カレンダー内に記録されたスケジュールを個別取得します。 
 

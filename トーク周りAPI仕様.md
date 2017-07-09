@@ -19,7 +19,7 @@ METHOD:GET
 * statement:発言内容  
 のリスト
 
-`curl localhost:3000/v1/families/1/talks -v -H "Authorition: 1:Xft4jzW1TvfhTYzrV8sc" -H "UserType: hasband"`
+`curl localhost:3000/v1/families/1/talks -v -H "Authoritzaion: 1:Xft4jzW1TvfhTYzrV8sc" -H "UserType: hasband"`
 
 # 日時範囲指定での検索
 秒単位まで指定して取得可能です。

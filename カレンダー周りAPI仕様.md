@@ -19,3 +19,22 @@ METHOD:GET
 のリスト
 
 `curl localhost:3000/v1/families/1/schedules -v -H "Authorization: 1:u6cYyWcopDWM1UfVFgYx" -H "UserType: hasband"`
+
+# スケジュール作成
+スケジュールを作成します。 
+
+METHOD:POST  
+エンドポイント:/v1/families/:id/schedules  
+
+ヘッダ:
+* Authorization: ユーザID:アクセストークン
+* UserType: wife or hasband  
+
+パラメータ:
+* datetime:スケジュールの日時(YYYY-MM-DDThh:mm:ss)
+* statement:スケジュールの内容
+
+レスポンス:
+サクセスメッセージ
+
+`curl -XPOST localhost:3000/v1/families/1/schedules -v -H "Authorization: 1:u6cYyWcopDWM1UfVFgYx" -H "UserType: hasband" --data "datetime=2017-07-10T10:10:10&statement=予防接種"`

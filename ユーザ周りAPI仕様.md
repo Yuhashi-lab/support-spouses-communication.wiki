@@ -54,7 +54,7 @@ METHOD:POST
 
 ## 夫の情報参照
 METHOD:GET  
-エンドポイント:/v1/hasbands/1  
+エンドポイント:/v1/hasbands/:id  
 
 パラメータ:  
 * なし
@@ -70,7 +70,7 @@ METHOD:GET
 
 ## 妻の情報参照
 METHOD:GET  
-エンドポイント:/v1/wives/1  
+エンドポイント:/v1/wives/:id  
 
 パラメータ:  
 * なし
@@ -84,6 +84,42 @@ METHOD:GET
 
 `curl localhost:3000/v1/wives/1`
 
+# ユーザ情報更新
+ユーザ情報を更新します。
+
+## 夫の情報更新
+METHOD:PUT  
+エンドポイント:/v1/hasbands/:id  
+ヘッダ:  
+* Authorization: ユーザID:アクセストークン
+* UserType: hasband  
+
+パラメータ:  
+* email
+* name
+* birthday(YYYY-MM-DD)
+
+レスポンス:
+* サクセスメッセージ 
+
+`curl -XPUT localhost:3000/v1/hasbands/1 --data '{"hasband": {"email": "user@example.com", "name": "aaaa", "birthday": "2016-01-01"}}' -v -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: 1:pxMrxNLjTuXHsxQcMAK3" -H "UserType: hasband"`
+
+## 妻の情報更新
+METHOD:PUT  
+エンドポイント:/v1/wives/:id  
+ヘッダ:  
+* Authorization: ユーザID:アクセストークン
+* UserType: wife  
+
+パラメータ:  
+* email
+* name
+* birthday(YYYY-MM-DD)
+
+レスポンス:
+* サクセスメッセージ 
+
+`curl -XPUT localhost:3000/v1/wives/1 --data '{"wife": {"email": "user@example.com", "name": "aaaa", "birthday": "2016-01-01"}}' -v -H "Accept: application/json" -H "Content-type: application/json" -H "Authorization: 1:pxMrxNLjTuXHsxQcMAK3" -H "UserType: wife"`
 
 # ユーザ検索
 夫が妻を検索する場合と妻が夫を検索する場合の２つです。  

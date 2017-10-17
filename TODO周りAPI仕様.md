@@ -16,7 +16,6 @@ METHOD:GET
 * statement:TODOの内容
 * user_id:作成したユーザのid
 * user_type:作成したユーザの夫妻判別
-* personnel:TODOの担当者  
 のリスト
 
 `curl localhost:3000/v1/families/1/must_todos -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife"`
@@ -40,7 +39,6 @@ METHOD:GET
 * statement:TODOの内容
 * user_id:作成したユーザのid
 * user_type:作成したユーザの夫妻判別
-* personnel:TODOの担当者  
 
 `curl localhost:3000/v1/families/1/must_todos/1 -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife"`
 
@@ -58,12 +56,11 @@ METHOD:POST
 パラメータ:
 * deadline: 締め切り(YYYY-MM-DDThh:mm:ssの形式)
 * statement: TODO内容
-* personnel: 担当(hasband or wife)
 
 レスポンス:  
 サクセスメッセージ
 
-`curl -XPOST localhost:3000/v1/families/1/must_todos -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife" --data "deadline=2020-01-01T00:00&statement=ゴミ捨て&personnel=hasband"`
+`curl -XPOST localhost:3000/v1/families/1/must_todos -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife" --data "deadline=2020-01-01T00:00&statement=ゴミ捨て"`
 
 # しないといけないTODO編集
 その家族IDのしないといけないTODOを編集します。 
@@ -78,12 +75,11 @@ METHOD:PUT
 パラメータ:
 * deadline: 締め切り(YYYY-MM-DDThh:mm:ssの形式)
 * statement: TODO内容
-* personnel: 担当(hasband or wife)
 
 レスポンス:  
 サクセスメッセージ
 
-`curl -XPUT localhost:3000/v1/families/1/must_todos/1 -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife" --data "deadline=2020-01-01T00:00&statement=ゴミ&personnel=wife"`
+`curl -XPUT localhost:3000/v1/families/1/must_todos/1 -v -H "Authorization: 1:-juf8fe8YnxCQqZ1Ve4f" -H "UserType: wife" --data "deadline=2020-01-01T00:00&statement=ゴミ"`
 
 # しないといけないTODO削除
 その家族IDのしないといけないTODOを編集します。 

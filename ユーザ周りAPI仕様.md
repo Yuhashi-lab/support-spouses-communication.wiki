@@ -17,7 +17,7 @@ METHOD:POST
 * id:内部のID
 * access_token:トークン
 
-`curl localhost:3000/v1/hasbands --data '{"hasband": {"email": "user@example.com", "password": "mypass"}}' -v -H "Accept: application/json" -H "Content-type: application/json"`
+`curl localhost:3000/v1/hasbands --data '{"hasband": {"email": "user@example.com", "password": "mypass", "name": "aaaa", "birthday": "2017-01-01"}}' -v -H "Accept: application/json" -H "Content-type: application/json"`
 
 ## 妻
 METHOD:POST  
@@ -31,7 +31,7 @@ METHOD:POST
 * id:内部のID
 * access_token:トークン
 
-`curl localhost:3000/v1/wives --data '{"wife": {"email": "user@example.com", "password": "mypass"}}' -v -H "Accept: application/json" -H "Content-type: application/json"`
+`curl localhost:3000/v1/wives --data '{"wife": {"email": "user@example.com", "password": "mypass", "name": "aaaa", "birthday": "2017-01-01"}}' -v -H "Accept: application/json" -H "Content-type: application/json"`
 
 # ログイン
 エンドポイントはひとつです。ただ夫か妻かを判別するtypeだけパラメータにつけてください。  

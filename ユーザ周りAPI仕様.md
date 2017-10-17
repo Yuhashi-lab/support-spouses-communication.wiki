@@ -49,6 +49,42 @@ METHOD:POST
 
 `curl localhost:3000/v1/login --data 'email=user@example.com&password=mypass&type=wife'`
 
+# ユーザ情報参照
+ユーザ情報を出します。アクセストークンとかは必要ありません。レスポンスにアクセストークンは含まれないので必要ならログインの方を使ってください。
+
+## 夫の情報参照
+METHOD:GET  
+エンドポイント:/v1/hasbands/1  
+
+パラメータ:  
+* なし
+
+レスポンス:
+* id:内部のID
+* email:メールアドレス  
+* family_id:家族ID  
+* birthday:誕生日  
+* name:名前  
+
+`curl localhost:3000/v1/hasbands/1`
+
+## 妻の情報参照
+METHOD:GET  
+エンドポイント:/v1/wives/1  
+
+パラメータ:  
+* なし
+
+レスポンス:
+* id:内部のID
+* email:メールアドレス  
+* family_id:家族ID  
+* birthday:誕生日  
+* name:名前  
+
+`curl localhost:3000/v1/wives/1`
+
+
 # ユーザ検索
 夫が妻を検索する場合と妻が夫を検索する場合の２つです。  
 ログインは必須です。  
